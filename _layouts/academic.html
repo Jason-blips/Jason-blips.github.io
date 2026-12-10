@@ -1,14 +1,59 @@
----
-layout: default
----
-
-<script>
-try {
-  if (localStorage.getItem('theme') === null) {
-    localStorage.setItem('theme', 'dark');
-    document.documentElement.dataset.theme = 'dark';
-  }
-} catch {}
-</script>
-<link rel="stylesheet" href="{{ '/assets/css/academic-profile.css' | relative_url }}">
-{{ content }}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.url == '/' %} | {{ site.author.name | escape }}{% endunless %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ site.author.avatar | prepend: '/images/' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/academic-site.css' | relative_url }}">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+      {% for link in site.data.navigation.main %}
+      <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {% endfor %}
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true">☼</span></button>
+    </nav>
+  </header>
+  {{ content }}
+  <footer class="site-footer">
+    <div class="container">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('#theme-toggle');
+    function updateThemeButton() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      toggle.firstElementChild.textContent = dark ? '☼' : '☾';
+    }
+    updateThemeButton();
+    const aboutLink = document.querySelector('.site-nav a[href="/"]');
+    const papersLink = document.querySelector('.site-nav a[href="/#papers"]');
+    function markCurrentSection() {
+      const onPapers = location.hash === '#papers';
+      aboutLink.toggleAttribute('aria-current', !onPapers);
+      papersLink.toggleAttribute('aria-current', onPapers);
+      (onPapers ? papersLink : aboutLink).setAttribute('aria-current', onPapers ? 'location' : 'page');
+    }
+    markCurrentSection();
+    window.addEventListener('hashchange', markCurrentSection);
+    toggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch {}
+      updateThemeButton();
+    });
+  </script>
+</body>
+</html>

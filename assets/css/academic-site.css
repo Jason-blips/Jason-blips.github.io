@@ -1,0 +1,174 @@
+:root {
+  color-scheme: dark;
+  --background: #1c1c1c;
+  --text: #e3e3e3;
+  --muted: #ccc;
+  --accent: #40abc8;
+  --rule: #424242;
+  --badge: #17758e;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --text: #222;
+  --muted: #555;
+  --accent: #006783;
+  --rule: #d5d5d5;
+  --badge: #17758e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 300 1rem/1.5 Roboto, "Segoe UI", Arial, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(56.25rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 3.55rem;
+  gap: .2rem 1rem;
+}
+
+.site-nav a { color: var(--muted); }
+.site-nav a[aria-current] { color: var(--accent); }
+.site-nav button {
+  padding: .25rem 0 .25rem .15rem;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.page-content { padding-block: 3rem 4rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2.5rem; line-height: 1.2; font-weight: 300; }
+h2 { font-size: 2rem; line-height: 1.2; font-weight: 300; }
+h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+.page-heading { margin-bottom: 1.1rem; }
+.page-heading p { margin-top: .65rem; }
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 11.85rem);
+  gap: 1rem;
+  max-width: 51.25rem;
+  align-items: start;
+}
+
+.bio p + p { margin-top: 1.1rem; }
+.profile-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: .25rem;
+}
+.profile-links {
+  list-style: none;
+  padding: 0;
+  margin: .95rem 0 0;
+  overflow-wrap: anywhere;
+}
+.profile-links span { color: var(--muted); }
+
+.content-section {
+  margin-top: 1rem;
+  scroll-margin-top: 4.75rem;
+}
+
+.content-section + .content-section { margin-top: 2rem; }
+.content-section > h2, .page-heading + .paper { margin-bottom: 1.9rem; }
+
+.paper {
+  display: grid;
+  grid-template-columns: 7.8rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.85rem;
+}
+.paper + .paper { margin-top: 2.6rem; }
+.paper-info:only-child { grid-column: 1 / -1; }
+.paper-info p { margin-top: .2rem; }
+.paper-badge {
+  padding: .12rem .25rem;
+  border-radius: .25rem;
+  background: var(--badge);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  text-align: center;
+}
+.paper-visual img {
+  display: block;
+  width: 100%;
+  margin-top: .45rem;
+  border-radius: .25rem;
+}
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .6rem;
+  margin: .55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.paper-links a {
+  display: inline-block;
+  padding: .25rem .75rem;
+  border: 1px solid var(--text);
+  border-radius: .12rem;
+  color: var(--text);
+  font-size: .76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.news { margin: 0; }
+.news > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: .25rem 1rem;
+  margin-bottom: .75rem;
+}
+.news dt { font-weight: 700; }
+.news dd { margin: 0; }
+.site-footer { padding-block: .8rem; border-top: 1px solid var(--rule); font-size: .85rem; }
+
+@media (max-width: 38rem) {
+  .page-content { padding-top: 2rem; }
+  .profile { grid-template-columns: minmax(0, 1fr); }
+  .profile-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .8rem; }
+  .profile-card img { width: 7rem; }
+  .profile-links { margin-top: 0; }
+  .content-section { margin-top: 1.8rem; }
+  .paper { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; }
+  .news > div { grid-template-columns: 4.5rem minmax(0, 1fr); }
+}

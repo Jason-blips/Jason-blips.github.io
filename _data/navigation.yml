@@ -1,7 +1,7 @@
 main:
-  - title: "About"
+  - title: "about"
     url: /
-  - title: "Publications"
-    url: /publications/
-  - title: "CV"
+  - title: "publications"
+    url: /#papers
+  - title: "cv"
     url: /cv.pdf

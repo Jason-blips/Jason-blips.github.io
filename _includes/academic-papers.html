@@ -1,27 +1,22 @@
 {% for paper in include.papers %}
-<article class="academic-home__paper">
-  {% if paper.preview or paper.venue or paper.status %}
-  <div class="academic-home__paper-visual">
-    {% assign badge = paper.status | default: paper.venue %}
-    {% if badge %}
-    <p class="academic-home__paper-badge">{{ badge | escape }}</p>
-    {% endif %}
-    {% if paper.preview %}
-    <img src="{{ paper.preview | relative_url }}" alt="{{ paper.preview_alt | default: '' | escape }}" loading="lazy">
-    {% endif %}
+{% assign badge = paper.status | default: paper.venue %}
+<article class="paper">
+  {% if badge or paper.preview %}
+  <div class="paper-visual">
+    {% if badge %}<p class="paper-badge">{{ badge | escape }}</p>{% endif %}
+    {% if paper.preview %}<img src="{{ paper.preview | relative_url }}" alt="{{ paper.preview_alt | default: '' | escape }}" loading="lazy">{% endif %}
   </div>
   {% endif %}
-  <div class="academic-home__paper-info">
-    <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+  <div class="paper-info">
+    <h3>{{ paper.title | escape }}</h3>
     {% if paper.authors %}
-    <p>{{ paper.authors | escape }}</p>
+    <p>{{ paper.authors | escape }}{% if paper.author_role %} · {{ paper.author_role | escape }}{% endif %}</p>
     {% endif %}
-    <p>
-      {% if paper.venue %}<em>{{ paper.venue | escape }}</em>{% endif %}
-      {% if paper.date %}{% if paper.venue %} · {% endif %}<time datetime="{{ paper.date | date: '%Y-%m-%d' }}">{{ paper.date | date: '%b %Y' }}</time>{% endif %}
-    </p>
+    {% if paper.venue or paper.date %}
+    <p>{% if paper.venue %}<em>{{ paper.venue | escape }}</em>{% endif %}{% if paper.venue and paper.date %}, {% endif %}{% if paper.date %}<time datetime="{{ paper.date | escape }}">{{ paper.date | append: '-01' | date: '%b %Y' }}</time>{% endif %}</p>
+    {% endif %}
     {% if paper.arxiv or paper.paperurl or paper.codeurl or paper.slidesurl or paper.projecturl %}
-    <ul class="academic-home__links" aria-label="Links for {{ paper.title | escape }}">
+    <ul class="paper-links" aria-label="Links for {{ paper.title | escape }}">
       {% if paper.arxiv %}<li><a href="{{ paper.arxiv | escape }}">arXiv</a></li>{% endif %}
       {% if paper.paperurl %}<li><a href="{{ paper.paperurl | relative_url | escape }}">PDF</a></li>{% endif %}
       {% if paper.codeurl %}<li><a href="{{ paper.codeurl | escape }}">Code</a></li>{% endif %}
