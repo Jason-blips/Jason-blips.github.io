@@ -98,7 +98,31 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
   margin: .95rem 0 0;
   overflow-wrap: anywhere;
 }
-.profile-links span { color: var(--muted); }
+@font-face {
+  font-family: "Contact Icons";
+  src: url("../webfonts/fa-solid-900.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+F0E0;
+}
+@font-face {
+  font-family: "Contact Icons";
+  src: url("../webfonts/fa-brands-400.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+F09B;
+}
+.profile-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+}
+.profile-icon {
+  flex: 0 0 1em;
+  color: var(--muted);
+  font: 1em/1 "Contact Icons";
+  text-align: center;
+}
+.profile-icon--email::before { content: "\f0e0"; }
+.profile-icon--github::before { content: "\f09b"; }
 
 .content-section {
   margin-top: 1rem;

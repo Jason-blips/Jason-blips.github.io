@@ -21,8 +21,8 @@ updated: 2026-12-10
     <aside class="profile-card" aria-label="Photo and contact">
       <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Portrait of {{ site.author.name | escape }}">
       <ul class="profile-links">
-        <li><span aria-hidden="true">✉</span> <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-        <li><a href="https://github.com/{{ site.author.github }}">{{ site.author.github }}</a></li>
+        <li><a href="mailto:{{ site.author.email }}"><span class="profile-icon profile-icon--email" aria-hidden="true"></span>{{ site.author.email }}</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}"><span class="profile-icon profile-icon--github" aria-hidden="true"></span>{{ site.author.github }}</a></li>
       </ul>
     </aside>
   </div>
