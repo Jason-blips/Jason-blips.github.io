@@ -140,6 +140,7 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
 }
 .paper + .paper { margin-top: 2.6rem; }
 .paper-info:only-child { grid-column: 1 / -1; }
+.paper-info { overflow-wrap: anywhere; }
 .paper-info p { margin-top: .2rem; }
 .paper-badge {
   padding: .12rem .25rem;
@@ -195,4 +196,9 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
   .content-section { margin-top: 1.8rem; }
   .paper { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; }
   .news > div { grid-template-columns: 4.5rem minmax(0, 1fr); }
+}
+
+@media (max-width: 22.5rem) {
+  .paper, .news > div { grid-template-columns: minmax(0, 1fr); }
+  .paper-visual { width: min(7.8rem, 100%); }
 }
