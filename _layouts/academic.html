@@ -1,0 +1,14 @@
+---
+layout: default
+---
+
+<script>
+try {
+  if (localStorage.getItem('theme') === null) {
+    localStorage.setItem('theme', 'dark');
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch {}
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/academic-home.css' | relative_url }}">
+{{ content }}
