@@ -14,7 +14,7 @@ updated: 2026-12-10
 
   <div class="profile">
     <div class="bio">
-      <p>Hi, I’m Zhuoran Fu (付卓然), a BSc (Hons) Computer Science student at the <a href="https://www.york.ac.uk/computer-science/">University of York</a>, expecting to graduate in June 2027. I’m a research intern in York’s Real-Time and Distributed Systems Research Group, supervised by Prof. <a href="https://sites.google.com/view/pliu/">Pengcheng Liu</a>.</p>
+      <p>Hi, I’m Zhuoran Fu (付卓然), a BSc (Hons) Computer Science student at the <a href="https://www.york.ac.uk/computer-science/">University of York</a>, expecting to graduate in June 2027. I’m a research intern in York’s Real-Time and Distributed Systems Research Group, supervised by Dr. <a href="https://sites.google.com/view/pliu/">Pengcheng Liu</a>.</p>
       <p>At York, I work on multi-object tracking in sports footage and underwater image enhancement. From July to September 2026, I was a computer vision research intern at the <a href="https://english.ia.cas.cn/">Institute of Automation, Chinese Academy of Sciences</a>, where I worked on detecting transmission-line insulators and surface defects in UAV imagery. I currently have the honor of conducting undergraduate research remotely under the guidance of Prof. <a href="https://zehainiu.github.io/">Zehai Niu</a> as a research intern at <a href="https://ai.szu.edu.cn/">Shenzhen University</a>.</p>
       <p>I am deeply passionate about computer vision. More specifically, my research interests span event-level spatio-temporal video grounding (Event-STVG), multi-object tracking, and underwater image enhancement. I am dedicated to combining rigorous empirical analysis with efficient deep learning to build more robust and deployable vision models.</p>
     </div>
