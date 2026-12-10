@@ -16,10 +16,10 @@ updated: 2026-12-10
     <div class="bio">
       <p>Hi, I’m Zhuoran Fu (付卓然), a BSc (Hons) Computer Science student at the <a href="https://www.york.ac.uk/computer-science/">University of York</a>, expecting to graduate in June 2027. I’m a research intern in York’s Real-Time and Distributed Systems Research Group, supervised by <a href="https://sites.google.com/view/pliu/">Dr Pengcheng Liu</a>.</p>
       <p>At York, I work on multi-object tracking in sports footage and underwater image enhancement. From July to September 2026, I was a computer vision research intern at the <a href="https://english.ia.cas.cn/">Institute of Automation, Chinese Academy of Sciences</a>, where I worked on detecting transmission-line insulators and surface defects in UAV imagery.</p>
-      <p>My research interests include agent memory and retrieval, LLM agent evaluation, and computer vision. I’ve also built a <a href="https://github.com/Jason-blips/rag-assistant">RAG assistant</a> for document question answering with source citations.</p>
+      <p>My research interests include Event-STVG, Underwater Image Enhancement, and Multi-object Tracking.</p>
     </div>
     <aside class="profile-card" aria-label="Photo and contact">
-      <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Portrait of {{ site.author.name | escape }}">
+      <img src="{{ '/images/home-profile-photo.webp' | relative_url }}" alt="{{ site.author.name | escape }} taking a street photograph">
       <ul class="profile-links">
         <li><a href="mailto:{{ site.author.email }}"><span class="profile-icon profile-icon--email" aria-hidden="true"></span>{{ site.author.email }}</a></li>
         <li><a href="https://github.com/{{ site.author.github }}"><span class="profile-icon profile-icon--github" aria-hidden="true"></span>{{ site.author.github }}</a></li>
