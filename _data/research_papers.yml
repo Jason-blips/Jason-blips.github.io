@@ -11,8 +11,8 @@
   status: "under review"
   date: "2026-11"
   paperurl: "/papers/ctaf.pdf"
-  preview: "/images/ctaf-concept.png"
-  preview_alt: "Concept illustration showing team-aware association across two sports frames"
+  preview: "/images/ctaf-paper-figure.webp"
+  preview_alt: "Figure 1 from the CTAF paper, showing the team-aware tracking pipeline"
 
 - title: "MSPAF-Net: Scale-Decoupled Representation Learning for Robust Underwater Image Enhancement"
   authors: "Zhuoran Fu and Pengcheng Liu"
@@ -21,5 +21,5 @@
   status: "under review"
   date: "2026-10"
   paperurl: "/papers/mspaf-net.pdf"
-  preview: "/images/mspaf-net-concept.png"
-  preview_alt: "Concept illustration of coarse structure, mid-scale features and fine detail"
+  preview: "/images/mspaf-net-paper-figure.webp"
+  preview_alt: "Figure 2 from the MSPAF-Net paper, showing the model architecture"

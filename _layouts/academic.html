@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="{{ '/assets/css/academic-site.css' | relative_url }}?v=responsive-papers">
+  <link rel="stylesheet" href="{{ '/assets/css/academic-site.css' | relative_url }}?v=footer-contact">
   <script>
     try {
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
@@ -28,6 +28,17 @@
   </header>
   {{ content }}
   <footer class="site-footer">
+    <nav class="container footer-social" aria-label="Contact links">
+      <a href="mailto:{{ site.author.email }}" aria-label="Email">
+        <span class="profile-icon profile-icon--email" aria-hidden="true"></span>
+      </a>
+      <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub">
+        <span class="profile-icon profile-icon--github" aria-hidden="true"></span>
+      </a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn">
+        <span class="profile-icon profile-icon--linkedin" aria-hidden="true"></span>
+      </a>
+    </nav>
     <div class="container">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</div>
   </footer>
   <script>

@@ -108,7 +108,7 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
   font-family: "Contact Icons";
   src: url("../webfonts/fa-brands-400.woff2") format("woff2");
   font-display: block;
-  unicode-range: U+F09B;
+  unicode-range: U+F08C, U+F09B;
 }
 .profile-links a {
   display: inline-flex;
@@ -123,6 +123,7 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
 }
 .profile-icon--email::before { content: "\f0e0"; }
 .profile-icon--github::before { content: "\f09b"; }
+.profile-icon--linkedin::before { content: "\f08c"; }
 
 .content-section {
   margin-top: 1rem;
@@ -185,7 +186,30 @@ h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
 }
 .news dt { font-weight: 700; }
 .news dd { margin: 0; }
-.site-footer { padding-block: .8rem; border-top: 1px solid var(--rule); font-size: .85rem; }
+.site-footer {
+  padding-block: 1.15rem .85rem;
+  border-top: 1px solid var(--rule);
+  font-size: .85rem;
+  text-align: center;
+}
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .8rem;
+  margin-bottom: 1rem;
+}
+.footer-social a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1;
+}
+.footer-social .profile-icon { color: inherit; }
+.footer-social a:hover { color: var(--accent); text-decoration: none; }
 
 @media (max-width: 38rem) {
   .page-content { padding-top: 2rem; }
